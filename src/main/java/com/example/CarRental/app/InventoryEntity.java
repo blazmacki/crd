@@ -1,6 +1,6 @@
 package com.example.CarRental.app;
 
-import com.example.CarRental.CarType;
+import com.example.CarRental.domain.CarType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;

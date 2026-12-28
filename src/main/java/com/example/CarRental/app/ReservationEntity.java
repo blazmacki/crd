@@ -1,8 +1,8 @@
 package com.example.CarRental.app;
 
-import com.example.CarRental.CarType;
-import com.example.CarRental.RentalPeriod;
-import com.example.CarRental.Reservation;
+import com.example.CarRental.domain.CarType;
+import com.example.CarRental.domain.RentalPeriod;
+import com.example.CarRental.domain.Reservation;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
