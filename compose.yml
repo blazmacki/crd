@@ -1,0 +1,8 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: CarRental
+      POSTGRES_USER: CarRental
+      POSTGRES_PASSWORD: CarRental
+    ports: ["5432:5432"]
