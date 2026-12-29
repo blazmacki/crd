@@ -29,10 +29,10 @@ public class ReservationService {
         }
         // Row lock held until commit: bookings of one type run one at a time
         var inventory = inventories.lockByType(type);
-        var booked = reservations.findOverlapping(type, period.start(), period.end()).stream()
+        var bookedPeriods = reservations.findOverlapping(type, period.start(), period.end()).stream()
                 .map(r -> r.toDomain().period())
                 .toList();
-        if (AvailabilityPolicy.peakUsage(booked, period) >= inventory.getCapacity()) {
+        if (AvailabilityPolicy.peakUsage(bookedPeriods, period) >= inventory.getCapacity()) {
             throw new NoCarAvailableException(type, period);
         }
         return reservations.save(ReservationEntity.of(type, period)).toDomain();
